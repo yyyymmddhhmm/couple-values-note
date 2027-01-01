@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ふたりの価値観ノート｜ひとみ &amp; ゆうや</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #FAF6F2;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F4EDE6;
+      --text-main: #4A3F3B;
+      --text-sub: #8C7B75;
+      --border-soft: #EAE0D7;
+
+      /* アクセント（落ち着いた可愛らしいくすみカラー） */
+      --accent-rose: #C98A8E;
+      --accent-rose-dark: #B27277;
+      --accent-rose-light: #FDF2F3;
+
+      /* ひとみ・ゆうやカラー */
+      --hitomi-main: #D1848C;
+      --hitomi-bg: #FDF2F4;
+      --hitomi-border: #F2D2D6;
+
+      --yuya-main: #7B9EB0;
+      --yuya-bg: #F0F6F9;
+      --yuya-border: #CCE0EA;
+
+      /* ステータスカラー */
+      --match-main: #75A37B;
+      --match-bg: #EFF7F0;
+      --match-border: #CBE2CE;
+
+      --diff-main: #D49066;
+      --diff-bg: #FDF4EC;
+      --diff-border: #F2D7C2;
+
+      --shadow-sm: 0 2px 8px rgba(74, 63, 59, 0.05);
+      --shadow-md: 0 6px 20px rgba(74, 63, 59, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-maru {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== ログイン画面 ===== */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top right, #F7E8E9 0%, #FAF6F2 55%, #F0F4F6 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border-radius: 26px;
+      padding: 36px 26px 30px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-rose-light);
+      color: var(--accent-rose-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .login-title {
+      font-size: 24px;
+      margin: 0 0 6px;
+      color: var(--text-main);
+      letter-spacing: 0.03em;
+    }
+
+    .login-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin: 0 0 24px;
+    }
+
+    .login-rules {
+      background: var(--bg-base);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 22px;
+      border: 1px dashed var(--border-soft);
+    }
+
+    .login-rules-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-rose-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .login-rules ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .login-rules li {
+      margin-bottom: 4px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      background: #FFFDFB;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent-rose);
+      box-shadow: 0 0 0 3px rgba(201, 138, 142, 0.15);
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-rose);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-rose);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-rose-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      color: #C75D64;
+      font-size: 12.5px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    /* ===== メインアプリ ===== */
+    .app-container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding-bottom: 96px;
+    }
+
+    /* ヘッダー */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 246, 242, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-rose-light);
+      color: var(--accent-rose-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    /* ユーザー切り替えスイッチャー */
+    .user-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .user-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .user-tab.active-hitomi {
+      background: var(--bg-card);
+      color: var(--hitomi-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .user-tab.active-yuya {
+      background: var(--bg-card);
+      color: var(--yuya-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-hitomi { background: var(--hitomi-main); }
+    .dot-yuya { background: var(--yuya-main); }
+
+    /* デモモード通知 */
+    .demo-banner {
+      margin: 12px 16px 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #FFF6E8;
+      border: 1px solid #F0D9B5;
+      color: #8A6229;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* ルール折りたたみバナー */
+    .rules-accordion {
+      margin: 12px 16px 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rules-accordion summary {
+      list-style: none;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-rose-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rules-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .rules-content {
+      padding: 0 15px 13px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 10px;
+    }
+
+    .rules-content ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .rules-content li {
+      margin-bottom: 4px;
+    }
+
+    /* サマリーダッシュボード */
+    .summary-card {
+      margin: 12px 16px 0;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .progress-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .progress-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-rose-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-rose), #DFABB0);
+      transition: width 0.35s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-base);
+      border-radius: var(--radius-sm);
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.2s;
+    }
+
+    .stat-box:active {
+      transform: scale(0.97);
+    }
+
+    .stat-box.match {
+      background: var(--match-bg);
+      border-color: var(--match-border);
+      color: var(--match-main);
+    }
+
+    .stat-box.diff {
+      background: var(--diff-bg);
+      border-color: var(--diff-border);
+      color: var(--diff-main);
+    }
+
+    .stat-box.memo {
+      background: var(--accent-rose-light);
+      border-color: var(--hitomi-border);
+      color: var(--accent-rose-dark);
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      font-family: 'Zen Maru Gothic', sans-serif;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* フィルターエリア */
+    .filter-section {
+      padding: 14px 16px 6px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-select, .filter-search {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .filter-select:focus, .filter-search:focus {
+      border-color: var(--accent-rose);
+    }
+
+    .status-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .status-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    .result-meta {
+      padding: 4px 18px 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 質問カード */
+    .questions-list {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s;
+    }
+
+    .q-card.status-match {
+      border-color: var(--match-border);
+    }
+
+    .q-card.status-diff {
+      border-color: var(--diff-border);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--bg-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-match {
+      background: var(--match-bg);
+      color: var(--match-main);
+    }
+
+    .badge-diff {
+      background: var(--diff-bg);
+      color: var(--diff-main);
+    }
+
+    .badge-wait-me {
+      background: var(--accent-rose-light);
+      color: var(--accent-rose-dark);
+    }
+
+    .badge-wait-partner {
+      background: #F1F2F4;
+      color: #77808A;
+    }
+
+    .q-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* 自分の回答ブロック */
+    .answer-block {
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .answer-block.me-hitomi {
+      background: var(--hitomi-bg);
+      border: 1px solid var(--hitomi-border);
+    }
+
+    .answer-block.me-yuya {
+      background: var(--yuya-bg);
+      border: 1px solid var(--yuya-border);
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(74, 63, 59, 0.12);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .opt-btn.selected-hitomi {
+      border-color: var(--hitomi-main);
+      background: #FFF9FA;
+      color: #9C4E57;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(209, 132, 140, 0.15);
+    }
+
+    .opt-btn.selected-yuya {
+      border-color: var(--yuya-main);
+      background: #F7FBFD;
+      color: #466C80;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(123, 158, 176, 0.15);
+    }
+
+    .memo-textarea {
+      width: 100%;
+      min-height: 62px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(74, 63, 59, 0.15);
+      background: #FFFFFF;
+      font-size: 13px;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .memo-textarea:focus {
+      border-color: var(--accent-rose);
+    }
+
+    .save-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .save-hint {
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    .btn-save {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-save.hitomi { background: var(--hitomi-main); }
+    .btn-save.yuya { background: var(--yuya-main); }
+    .btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-save:active { transform: scale(0.97); }
+
+    /* 相手の回答ブロック */
+    .partner-block {
+      border-radius: var(--radius-md);
+      padding: 13px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+    }
+
+    .partner-locked {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 4px;
+      color: var(--text-sub);
+      font-size: 12.5px;
+    }
+
+    .lock-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+
+    .partner-choice-pill {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .partner-memo-text {
+      font-size: 13px;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 8px 11px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      margin-top: 4px;
+    }
+
+    .compare-banner {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compare-banner.match {
+      background: var(--match-bg);
+      color: var(--match-main);
+    }
+
+    .compare-banner.diff {
+      background: var(--diff-bg);
+      color: var(--diff-main);
+    }
+
+    /* ふたりのすり合わせメモ */
+    .shared-memo-box {
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 10px;
+    }
+
+    .shared-memo-box summary {
+      list-style: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0;
+    }
+
+    .shared-memo-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .shared-memo-inner {
+      margin-top: 9px;
+    }
+
+    .btn-save-shared {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-rose);
+      background: var(--bg-card);
+      color: var(--accent-rose-dark);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-save-shared:hover {
+      background: var(--accent-rose-light);
+    }
+
+    /* フローティング追加ボタン */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 40;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-rose);
+      color: #FFFFFF;
+      padding: 13px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(178, 114, 119, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .fab:hover {
+      background: var(--accent-rose-dark);
+    }
+
+    .fab:active {
+      transform: scale(0.96);
+    }
+
+    /* モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(74, 63, 59, 0.45);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 560px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border-radius: 24px 24px 0 0;
+      padding: 22px 20px 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 560px) {
+      .modal-sheet {
+        border-radius: 24px;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .close-btn {
+      border: none;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .option-input-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .btn-small-ghost {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-base);
+      color: var(--text-sub);
+      border-radius: var(--radius-sm);
+      padding: 0 11px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-add-opt {
+      border: 1px dashed var(--accent-rose);
+      background: var(--accent-rose-light);
+      color: var(--accent-rose-dark);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 空状態・ローディング */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-sub);
+      font-size: 13.5px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 合言葉ロック画面 ===== -->
+  <div id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-badge">♡ ふたりの価値観ノート</div>
+      <h1 class="login-title">ひとみ &amp; ゆうや</h1>
+      <p class="login-sub">これからのふたりのために、ゆっくりすり合わせよう</p>
+
+      <div class="login-rules">
+        <div class="login-rules-title">🌷 ふたりの約束</div>
+        <ul>
+          <li>お互いのことをよく知ることが目的</li>
+          <li>価値観が違っても、どうしたら前向きに向き合えるか考える</li>
+          <li>相手の価値観を否定しないこと</li>
+        </ul>
+      </div>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label class="input-label" for="passcodeInput">合言葉（パスワード）</label>
+          <input
+            id="passcodeInput"
+            class="text-input"
+            type="password"
+            inputmode="numeric"
+            placeholder="数字を入力してね"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" id="rememberMe" checked />
+          <span>このスマホにログイン状態を記憶する</span>
+        </label>
+
+        <button type="submit" id="loginBtn" class="btn-primary">
+          <span>ノートをひらく</span>
+        </button>
+        <div id="loginError" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== メインアプリ画面 ===== -->
+  <div id="appView" class="app-container hidden">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">♡</div>
+          <div>
+            <h1 class="brand-title">ふたりの価値観ノート</h1>
+            <div class="brand-sub" id="syncStatusText">ひとみ &amp; ゆうや</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="refreshBtn" title="最新の回答を読み込む">🔄 更新</button>
+          <button type="button" class="icon-btn" id="logoutBtn" title="ロック画面に戻る">🔒</button>
+        </div>
+      </div>
+
+      <div class="user-switcher">
+        <button type="button" class="user-tab" id="tabHitomi" data-user="hitomi">
+          <span class="dot dot-hitomi"></span>ひとみとして回答
+        </button>
+        <button type="button" class="user-tab" id="tabYuya" data-user="yuya">
+          <span class="dot dot-yuya"></span>ゆうやとして回答
+        </button>
+      </div>
+    </header>
+
+    <!-- デモモード案内（GAS URL未設定時のみ表示） -->
+    <div id="demoBanner" class="demo-banner hidden">
+      <strong>プレビュー（お試し）モードで動作中</strong><br />
+      現在スプレッドシート未連携のため、サンプル6問をこの端末内だけで保存しています。手順書にそってGASのURLを設定すると、全50問の自動同期が有効になります。
+    </div>
+
+    <!-- ふたりのルール -->
+    <details class="rules-accordion">
+      <summary>
+        <span>🌷 ふたりの約束を確認する</span>
+        <span style="font-size:11px; color:var(--text-sub);">タップで開閉</span>
+      </summary>
+      <div class="rules-content">
+        <ul>
+          <li>お互いのことをよく知ることが目的</li>
+          <li>価値観が違っても、どうしたら前向きに向き合えるか考えること</li>
+          <li>相手の価値観を否定しないこと</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 進捗＆サマリー -->
+    <section class="summary-card">
+      <div class="progress-header">
+        <span class="progress-label" id="progressLabel">ひとみの回答進捗</span>
+        <span class="progress-count" id="progressCount">0 / 0問</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box match" data-quick-status="match">
+          <div class="stat-num" id="statMatch">0</div>
+          <div class="stat-label">✨ 一致した</div>
+        </div>
+        <div class="stat-box diff" data-quick-status="diff">
+          <div class="stat-num" id="statDiff">0</div>
+          <div class="stat-label">🌱 ちがい発見</div>
+        </div>
+        <div class="stat-box memo" data-quick-status="memo">
+          <div class="stat-num" id="statMemo">0</div>
+          <div class="stat-label">📝 メモあり</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 絞り込みフィルター -->
+    <section class="filter-section">
+      <div class="filter-row">
+        <select id="categoryFilter" class="filter-select" aria-label="カテゴリーで絞り込み">
+          <option value="all">すべてのカテゴリー</option>
+        </select>
+        <input id="searchInput" class="filter-search" type="search" placeholder="キーワード検索..." />
+      </div>
+
+      <div class="status-chips" id="statusChips">
+        <button type="button" class="chip active" data-status="all">すべて</button>
+        <button type="button" class="chip" data-status="unanswered_me">✏️ 自分が未回答</button>
+        <button type="button" class="chip" data-status="match">✨ 一致した</button>
+        <button type="button" class="chip" data-status="diff">🌱 ちがい発見</button>
+        <button type="button" class="chip" data-status="unanswered_partner">⏳ 相手が未回答</button>
+        <button type="button" class="chip" data-status="memo">📝 すり合わせメモあり</button>
+      </div>
+    </section>
+
+    <div class="result-meta">
+      <span id="resultCountText">0件を表示中</span>
+      <span id="partnerProgressText"></span>
+    </div>
+
+    <!-- 質問カード一覧 -->
+    <main id="questionsList" class="questions-list"></main>
+
+    <!-- 質問追加ボタン -->
+    <button type="button" class="fab" id="openAddModalBtn">＋ 質問を追加</button>
+  </div>
+
+  <!-- ===== 質問追加モーダル ===== -->
+  <div id="addModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title">新しい質問を追加</h2>
+        <button type="button" class="close-btn" id="closeAddModalBtn">✕</button>
+      </div>
+
+      <form id="addQuestionForm">
+        <div class="input-group">
+          <label class="input-label" for="newCategory">カテゴリー</label>
+          <select id="newCategory" class="text-input" required></select>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="newQuestionText">質問文</label>
+          <textarea
+            id="newQuestionText"
+            class="memo-textarea"
+            placeholder="例：新婚旅行はどこに行きたい？"
+            required
+          ></textarea>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">選択肢（2〜6個）</label>
+          <div id="newOptionsContainer"></div>
+          <button type="button" class="btn-add-opt" id="addOptionFieldBtn">＋ 選択肢を増やす</button>
+        </div>
+
+        <button type="submit" id="submitNewQuestionBtn" class="btn-primary">
+          <span>この質問を追加する</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- トースト -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // ★設定エリア：GASをウェブアプリとしてデプロイしたURLをここに貼り付けてください
+    // 例: const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+    // 空のままの場合は「お試し（デモ）モード」で動作します。
+    // =========================================================================
+    const GAS_WEB_APP_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuqsShssr-W83X0x0GzkJrumECFNUxNk1vaI-GKAY8M9gZ50cPiEGseo9_eTGricyMlSFsSmEboq2A-3qrOI7RwvZzr8scxAx6ShS54JojBqDlwJB1LC2OR44og9e6wWeLy1nLj7Qh_zNtWlYPy_fld0QxsbwBYOcov0pydJHu4xziOQjZzfEdHvRLek39b32iaAZHdo-ohSt0Y8yfX_o5pHybTp8cpyT-W4mE2CcCpdhYczRIrBG288nAI8ib9TnaCH9B9TuRFrqS9X9U2yoNwqgrAnnA&lib=MechZQAjYV5gS2E5JFSyT3JFQUS8fmLSN";
+
+    const DEFAULT_CATEGORIES = [
+      "連絡・コミュニケーション",
+      "愛情表現・距離感",
+      "デート・休日・趣味",
+      "ケンカ・すれ違い",
+      "お金・仕事・キャリア",
+      "家事・生活スタイル",
+      "住まい・暮らし",
+      "子ども・家族計画",
+      "結婚式・両家・将来"
+    ];
+
+    // デモモード用サンプルデータ（GAS未連携時に動作確認できるよう6問用意）
+    const DEMO_SAMPLE_QUESTIONS = [
+      {
+        id: "demo_01",
+        category: "家事・生活スタイル",
+        question: "結婚後の家事分担はどんなスタイルが理想？",
+        options: ["得意なことを担当制で分ける", "気づいた人がやる・臨機応変", "週替わりや曜日でローテーション", "時短家電や外注も活用して負担を減らす"],
+        hitomi_choice: "", hitomi_memo: "",
+        yuya_choice: "得意なことを担当制で分ける", yuya_memo: "料理は一緒にできたら嬉しい！掃除や洗濯は得意な方で分けたいな",
+        shared_memo: "", created_by: "初期"
+      },
+      {
+        id: "demo_02",
+        category: "子ども・家族計画",
+        question: "子どもを望むか、人数のイメージは？",
+        options: ["1人ほしい", "2人ほしい", "3人以上ほしい", "ふたりだけの生活も素敵・こだわりはない", "授かりものなので流れに任せたい"],
+        hitomi_choice: "", hitomi_memo: "",
+        yuya_choice: "", yuya_memo: "",
+        shared_memo: "", created_by: "初期"
+      },
+      {
+        id: "demo_03",
+        category: "住まい・暮らし",
+        question: "住まいは賃貸派？マイホーム（購入）派？",
+        options: ["ずっと賃貸で身軽に暮らしたい", "いずれ戸建てを購入したい", "いずれマンションを購入したい", "ライフステージに合わせて柔軟に決めたい"],
+        hitomi_choice: "", hitomi_memo: "",
+        yuya_choice: "", yuya_memo: "",
+        shared_memo: "", created_by: "初期"
+      },
+      {
+        id: "demo_04",
+        category: "結婚式・両家・将来",
+        question: "結婚式のイメージはどれに近い？",
+        options: ["親族・友人を招いてしっかり挙式＆披露宴", "親族や親しい人だけの少人数婚", "フォトウェディングや挙式のみ", "式は挙げずに旅行や新生活にお金を使いたい"],
+        hitomi_choice: "", hitomi_memo: "",
+        yuya_choice: "", yuya_memo: "",
+        shared_memo: "", created_by: "初期"
+      },
+      {
+        id: "demo_05",
+        category: "お金・仕事・キャリア",
+        question: "結婚後の家計管理はどうしたい？",
+        options: ["ふたりの収入を合算して共通口座で管理", "生活費だけ共通口座に入れ、残りは各自自由", "項目ごとに担当を分ける（家賃・食費など）", "どちらかが得意な方に管理を任せる"],
+        hitomi_choice: "", hitomi_memo: "",
+        yuya_choice: "", yuya_memo: "",
+        shared_memo: "", created_by: "初期"
+      },
+      {
+        id: "demo_06",
+        category: "連絡・コミュニケーション",
+        question: "忙しいときや疲れているときの連絡はどうしてほしい？",
+        options: ["「忙しい」の一言だけあると安心する", "返信は落ち着いてからで全然OK", "寝る前に少しだけ声（電話）が聞きたい", "既読スルーでも気にしない"],
+        hitomi_choice: "", hitomi_memo: "",
+        yuya_choice: "", yuya_memo: "",
+        shared_memo: "", created_by: "初期"
+      }
+    ];
+
+    // アプリ状態
+    const state = {
+      passcode: "",
+      currentUser: localStorage.getItem("couple_current_user") || "hitomi",
+      questions: [],
+      filterCategory: "all",
+      filterStatus: "all",
+      searchQuery: "",
+      isDemo: !GAS_WEB_APP_URL.trim(),
+      // 未保存の選択中ドラフトを保持（ユーザーごとにカード操作しやすくするため）
+      drafts: {}
+    };
+
+    // DOM要素
+    const els = {
+      loginView: document.getElementById("loginView"),
+      appView: document.getElementById("appView"),
+      loginForm: document.getElementById("loginForm"),
+      passcodeInput: document.getElementById("passcodeInput"),
+      rememberMe: document.getElementById("rememberMe"),
+      loginBtn: document.getElementById("loginBtn"),
+      loginError: document.getElementById("loginError"),
+      demoBanner: document.getElementById("demoBanner"),
+      syncStatusText: document.getElementById("syncStatusText"),
+      tabHitomi: document.getElementById("tabHitomi"),
+      tabYuya: document.getElementById("tabYuya"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      logoutBtn: document.getElementById("logoutBtn"),
+      progressLabel: document.getElementById("progressLabel"),
+      progressCount: document.getElementById("progressCount"),
+      progressFill: document.getElementById("progressFill"),
+      statMatch: document.getElementById("statMatch"),
+      statDiff: document.getElementById("statDiff"),
+      statMemo: document.getElementById("statMemo"),
+      categoryFilter: document.getElementById("categoryFilter"),
+      searchInput: document.getElementById("searchInput"),
+      statusChips: document.getElementById("statusChips"),
+      resultCountText: document.getElementById("resultCountText"),
+      partnerProgressText: document.getElementById("partnerProgressText"),
+      questionsList: document.getElementById("questionsList"),
+      openAddModalBtn: document.getElementById("openAddModalBtn"),
+      addModal: document.getElementById("addModal"),
+      closeAddModalBtn: document.getElementById("closeAddModalBtn"),
+      addQuestionForm: document.getElementById("addQuestionForm"),
+      newCategory: document.getElementById("newCategory"),
+      newQuestionText: document.getElementById("newQuestionText"),
+      newOptionsContainer: document.getElementById("newOptionsContainer"),
+      addOptionFieldBtn: document.getElementById("addOptionFieldBtn"),
+      submitNewQuestionBtn: document.getElementById("submitNewQuestionBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    // ===== ユーティリティ =====
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2600);
+    }
+
+    function getUserName(userKey) {
+      return userKey === "hitomi" ? "ひとみ" : "ゆうや";
+    }
+
+    function getPartnerKey(userKey) {
+      return userKey === "hitomi" ? "yuya" : "hitomi";
+    }
+
+    // ===== API通信（GAS or デモモード） =====
+    async function apiRequest(payload) {
+      if (state.isDemo) {
+        return handleDemoApi(payload);
+      }
+
+      const res = await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...payload, passcode: state.passcode })
+      });
+
+      if (!res.ok) {
+        throw new Error("通信エラーが発生しました");
+      }
+      const data = await res.json();
+      if (!data.ok) {
+        throw new Error(data.error || "エラーが発生しました");
+      }
+      return data;
+    }
+
+    function loadDemoQuestions() {
+      const saved = localStorage.getItem("couple_demo_questions_v1");
+      if (saved) {
+        try { return JSON.parse(saved); } catch (e) {}
+      }
+      localStorage.setItem("couple_demo_questions_v1", JSON.stringify(DEMO_SAMPLE_QUESTIONS));
+      return JSON.parse(JSON.stringify(DEMO_SAMPLE_QUESTIONS));
+    }
+
+    function saveDemoQuestions(list) {
+      localStorage.setItem("couple_demo_questions_v1", JSON.stringify(list));
+    }
+
+    async function handleDemoApi(payload) {
+      // デモモード時は少し待って通信っぽく見せる
+      await new Promise(r => setTimeout(r, 150));
+
+      if (payload.action === "auth") {
+        // デモモード時は任意の4桁以上または20261226で通す（本番GASでは厳密にチェック）
+        if (!state.passcode || state.passcode.trim().length < 4) {
+          throw new Error("合言葉を入力してください");
+        }
+        return { ok: true, questions: loadDemoQuestions() };
+      }
+
+      const list = loadDemoQuestions();
+
+      if (payload.action === "getAll") {
+        return { ok: true, questions: list };
+      }
+
+      if (payload.action === "saveAnswer") {
+        const target = list.find(q => q.id === payload.id);
+        if (!target) throw new Error("質問が見つかりません");
+        if (payload.user === "hitomi") {
+          target.hitomi_choice = payload.choice;
+          target.hitomi_memo = payload.memo;
+        } else {
+          target.yuya_choice = payload.choice;
+          target.yuya_memo = payload.memo;
+        }
+        saveDemoQuestions(list);
+        return { ok: true, question: target };
+      }
+
+      if (payload.action === "saveSharedMemo") {
+        const target = list.find(q => q.id === payload.id);
+        if (!target) throw new Error("質問が見つかりません");
+        target.shared_memo = payload.shared_memo;
+        saveDemoQuestions(list);
+        return { ok: true, question: target };
+      }
+
+      if (payload.action === "addQuestion") {
+        const newQ = {
+          id: "demo_" + Date.now(),
+          category: payload.category,
+          question: payload.question,
+          options: payload.options,
+          hitomi_choice: "",
+          hitomi_memo: "",
+          yuya_choice: "",
+          yuya_memo: "",
+          shared_memo: "",
+          created_by: getUserName(payload.created_by)
+        };
+        list.push(newQ);
+        saveDemoQuestions(list);
+        return { ok: true, question: newQ };
+      }
+
+      throw new Error("未対応の操作です");
+    }
+
+    // ===== ログイン処理 =====
+    async function attemptLogin(passcode, silent = false) {
+      state.passcode = passcode;
+      els.loginError.textContent = "";
+      els.loginBtn.disabled = true;
+      els.loginBtn.innerHTML = `<span class="spinner"></span><span>確認中...</span>`;
+
+      try {
+        const data = await apiRequest({ action: "auth" });
+        state.questions = data.questions || [];
+
+        if (els.rememberMe.checked) {
+          localStorage.setItem("couple_passcode", passcode);
+        } else {
+          localStorage.removeItem("couple_passcode");
+        }
+
+        els.loginView.classList.add("hidden");
+        els.appView.classList.remove("hidden");
+
+        if (state.isDemo) {
+          els.demoBanner.classList.remove("hidden");
+          els.syncStatusText.textContent = "プレビューモード";
+        } else {
+          els.demoBanner.classList.add("hidden");
+          els.syncStatusText.textContent = "スプレッドシート連携中";
+        }
+
+        updateUserTabs();
+        populateCategoryFilters();
+        renderAll();
+      } catch (err) {
+        if (!silent) {
+          els.loginError.textContent =
+            err.message === "INVALID_PASSCODE"
+              ? "合言葉が違うみたいです。もう一度確認してね"
+              : err.message;
+        }
+        localStorage.removeItem("couple_passcode");
+      } finally {
+        els.loginBtn.disabled = false;
+        els.loginBtn.innerHTML = `<span>ノートをひらく</span>`;
+      }
+    }
+
+    els.loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = els.passcodeInput.value.trim();
+      if (!val) return;
+      attemptLogin(val, false);
+    });
+
+    els.logoutBtn.addEventListener("click", () => {
+      if (!confirm("ロック画面に戻りますか？")) return;
+      localStorage.removeItem("couple_passcode");
+      state.passcode = "";
+      state.questions = [];
+      els.passcodeInput.value = "";
+      els.appView.classList.add("hidden");
+      els.loginView.classList.remove("hidden");
+    });
+
+    els.refreshBtn.addEventListener("click", async () => {
+      els.refreshBtn.disabled = true;
+      els.refreshBtn.textContent = "読込中...";
+      try {
+        const data = await apiRequest({ action: "getAll" });
+        state.questions = data.questions || [];
+        state.drafts = {};
+        populateCategoryFilters();
+        renderAll();
+        showToast("最新の状態に更新しました ✨");
+      } catch (err) {
+        showToast("更新に失敗しました");
+      } finally {
+        els.refreshBtn.disabled = false;
+        els.refreshBtn.textContent = "🔄 更新";
+      }
+    });
+
+    // ===== ユーザー切り替え =====
+    function updateUserTabs() {
+      els.tabHitomi.classList.toggle("active-hitomi", state.currentUser === "hitomi");
+      els.tabYuya.classList.toggle("active-yuya", state.currentUser === "yuya");
+    }
+
+    [els.tabHitomi, els.tabYuya].forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextUser = btn.dataset.user;
+        if (state.currentUser === nextUser) return;
+        state.currentUser = nextUser;
+        localStorage.setItem("couple_current_user", nextUser);
+        updateUserTabs();
+        renderAll();
+        showToast(`${getUserName(nextUser)}に切り替えました`);
+      });
+    });
+
+    // ===== カテゴリー＆フィルター =====
+    function populateCategoryFilters() {
+      const catSet = new Set(DEFAULT_CATEGORIES);
+      state.questions.forEach(q => {
+        if (q.category) catSet.add(q.category);
+      });
+      const categories = Array.from(catSet);
+
+      const currentSelected = els.categoryFilter.value;
+      els.categoryFilter.innerHTML =
+        `<option value="all">すべてのカテゴリー（${state.questions.length}問）</option>` +
+        categories
+          .map(c => {
+            const count = state.questions.filter(q => q.category === c).length;
+            return `<option value="${escapeHtml(c)}">${escapeHtml(c)}（${count}）</option>`;
+          })
+          .join("");
+
+      if (currentSelected && (currentSelected === "all" || catSet.has(currentSelected))) {
+        els.categoryFilter.value = currentSelected;
+      }
+
+      els.newCategory.innerHTML = categories
+        .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join("");
+    }
+
+    els.categoryFilter.addEventListener("change", () => {
+      state.filterCategory = els.categoryFilter.value;
+      renderQuestions();
+    });
+
+    els.searchInput.addEventListener("input", () => {
+      state.searchQuery = els.searchInput.value.trim().toLowerCase();
+      renderQuestions();
+    });
+
+    els.statusChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      setStatusFilter(chip.dataset.status);
+    });
+
+    document.querySelectorAll(".stat-box[data-quick-status]").forEach(box => {
+      box.addEventListener("click", () => {
+        const targetStatus = box.dataset.quickStatus;
+        setStatusFilter(state.filterStatus === targetStatus ? "all" : targetStatus);
+      });
+    });
+
+    function setStatusFilter(status) {
+      state.filterStatus = status;
+      els.statusChips.querySelectorAll(".chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.status === status);
+      });
+      renderQuestions();
+    }
+
+    // ===== ステータス判定 =====
+    function getQuestionMeta(q) {
+      const me = state.currentUser;
+      const partner = getPartnerKey(me);
+
+      const myChoice = q[`${me}_choice`] || "";
+      const myMemo = q[`${me}_memo`] || "";
+      const partnerChoice = q[`${partner}_choice`] || "";
+      const partnerMemo = q[`${partner}_memo`] || "";
+      const sharedMemo = q.shared_memo || "";
+
+      const meAnswered = Boolean(myChoice);
+      const partnerAnswered = Boolean(partnerChoice);
+
+      let status = "unanswered_both";
+      if (meAnswered && partnerAnswered) {
+        status = myChoice === partnerChoice ? "match" : "diff";
+      } else if (meAnswered && !partnerAnswered) {
+        status = "wait_partner";
+      } else if (!meAnswered && partnerAnswered) {
+        status = "wait_me";
+      }
+
+      return {
+        me, partner,
+        myChoice, myMemo,
+        partnerChoice, partnerMemo,
+        sharedMemo,
+        meAnswered, partnerAnswered,
+        status
+      };
+    }
+
+    // ===== 全体描画 =====
+    function renderAll() {
+      renderSummary();
+      renderQuestions();
+    }
+
+    function renderSummary() {
+      const total = state.questions.length;
+      const me = state.currentUser;
+      const partner = getPartnerKey(me);
+
+      let myCount = 0;
+      let partnerCount = 0;
+      let matchCount = 0;
+      let diffCount = 0;
+      let memoCount = 0;
+
+      state.questions.forEach(q => {
+        const m = getQuestionMeta(q);
+        if (m.meAnswered) myCount++;
+        if (m.partnerAnswered) partnerCount++;
+        if (m.status === "match") matchCount++;
+        if (m.status === "diff") diffCount++;
+        if (m.sharedMemo.trim()) memoCount++;
+      });
+
+      const pct = total > 0 ? Math.round((myCount / total) * 100) : 0;
+      els.progressLabel.textContent = `${getUserName(me)}の回答進捗`;
+      els.progressCount.textContent = `${myCount} / ${total}問（${pct}%）`;
+      els.progressFill.style.width = `${pct}%`;
+
+      els.statMatch.textContent = matchCount;
+      els.statDiff.textContent = diffCount;
+      els.statMemo.textContent = memoCount;
+      els.partnerProgressText.textContent = `${getUserName(partner)}の回答：${partnerCount}/${total}問`;
+    }
+
+    function renderQuestions() {
+      const filtered = state.questions.filter(q => {
+        if (state.filterCategory !== "all" && q.category !== state.filterCategory) {
+          return false;
+        }
+        const m = getQuestionMeta(q);
+        if (state.filterStatus === "match" && m.status !== "match") return false;
+        if (state.filterStatus === "diff" && m.status !== "diff") return false;
+        if (state.filterStatus === "unanswered_me" && m.meAnswered) return false;
+        if (state.filterStatus === "unanswered_partner" && m.partnerAnswered) return false;
+        if (state.filterStatus === "memo" && !m.sharedMemo.trim()) return false;
+
+        if (state.searchQuery) {
+          const hay = [
+            q.category, q.question, ...(q.options || []),
+            m.myMemo, m.meAnswered ? m.partnerMemo : "", m.sharedMemo
+          ].join(" ").toLowerCase();
+          if (!hay.includes(state.searchQuery)) return false;
+        }
+        return true;
+      });
+
+      els.resultCountText.textContent = `${filtered.length}件を表示中`;
+
+      if (filtered.length === 0) {
+        els.questionsList.innerHTML = `
+          <div class="empty-state">
+            条件に当てはまる質問がありませんでした 🌷<br />
+            フィルターを「すべて」に戻すか、右下のボタンから新しい質問を追加してみてね。
+          </div>
+        `;
+        return;
+      }
+
+      els.questionsList.innerHTML = filtered.map(q => buildQuestionCardHtml(q)).join("");
+    }
+
+    function buildQuestionCardHtml(q) {
+      const m = getQuestionMeta(q);
+      const draftKey = `${q.id}_${m.me}`;
+      const draft = state.drafts[draftKey];
+      const selectedChoice = draft ? draft.choice : m.myChoice;
+      const currentMemo = draft ? draft.memo : m.myMemo;
+
+      let badgeHtml = `<span class="q-badge badge-wait-me">未回答</span>`;
+      let cardClass = "";
+      if (m.status === "match") {
+        badgeHtml = `<span class="q-badge badge-match">✨ 価値観一致</span>`;
+        cardClass = "status-match";
+      } else if (m.status === "diff") {
+        badgeHtml = `<span class="q-badge badge-diff">🌱 ちがい発見</span>`;
+        cardClass = "status-diff";
+      } else if (m.status === "wait_partner") {
+        badgeHtml = `<span class="q-badge badge-wait-partner">⏳ ${getUserName(m.partner)}の回答待ち</span>`;
+      } else if (m.status === "wait_me") {
+        badgeHtml = `<span class="q-badge badge-wait-me">🔒 ${getUserName(m.partner)}は回答済み</span>`;
+      }
+
+      const optionsHtml = (q.options || [])
+        .map(opt => {
+          const isSelected = selectedChoice === opt;
+          const selClass = isSelected ? `selected-${m.me}` : "";
+          return `
+            <button
+              type="button"
+              class="opt-btn ${selClass}"
+              data-action="select-option"
+              data-id="${escapeHtml(q.id)}"
+              data-option="${escapeHtml(opt)}"
+            >
+              <span>${escapeHtml(opt)}</span>
+              <span>${isSelected ? "✓" : ""}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      // 相手の回答エリア（ネタバレ防止）
+      let partnerHtml = "";
+      const partnerName = getUserName(m.partner);
+      if (!m.meAnswered) {
+        if (m.partnerAnswered) {
+          partnerHtml = `
+            <div class="partner-locked">
+              <div class="lock-icon">🔒</div>
+              <div>
+                <strong>${partnerName}は回答済みです！</strong><br />
+                ネタバレ防止のため、あなたが回答を保存するとオープンになります。
+              </div>
+            </div>
+          `;
+        } else {
+          partnerHtml = `
+            <div class="partner-locked">
+              <div class="lock-icon">💭</div>
+              <div>${partnerName}はまだ回答していません</div>
+            </div>
+          `;
+        }
+      } else {
+        if (m.partnerAnswered) {
+          const compareHtml =
+            m.status === "match"
+              ? `<div class="compare-banner match">✨ ふたりの考えがぴったり一致しました！</div>`
+              : `<div class="compare-banner diff">🌱 考え方のちがいを発見！どうすり合わせるか話してみよう</div>`;
+          partnerHtml = `
+            <div class="block-header" style="color: var(--${m.partner}-main);">
+              <span><span class="dot dot-${m.partner}"></span> ${partnerName}の回答</span>
+            </div>
+            <div class="partner-choice-pill">${escapeHtml(m.partnerChoice)}</div>
+            ${m.partnerMemo ? `<div class="partner-memo-text">${escapeHtml(m.partnerMemo)}</div>` : ""}
+            ${compareHtml}
+          `;
+        } else {
+          partnerHtml = `
+            <div class="partner-locked">
+              <div class="lock-icon">⏳</div>
+              <div>${partnerName}の回答待ちです（回答されるとここに表示されます）</div>
+            </div>
+          `;
+        }
+      }
+
+      const hasSharedMemo = Boolean(m.sharedMemo.trim());
+
+      return `
+        <article class="q-card ${cardClass}" data-card-id="${escapeHtml(q.id)}">
+          <div class="q-top">
+            <span class="q-cat">${escapeHtml(q.category)}</span>
+            ${badgeHtml}
+          </div>
+          <h3 class="q-title">${escapeHtml(q.question)}</h3>
+
+          <div class="answer-block me-${m.me}">
+            <div class="block-header" style="color: var(--${m.me}-main);">
+              <span><span class="dot dot-${m.me}"></span> ${getUserName(m.me)}の回答（あなた）</span>
+              <span style="font-weight:500; font-size:11px;">${m.meAnswered ? "回答済み・修正OK" : "選んで保存してね"}</span>
+            </div>
+
+            <div class="options-grid">
+              ${optionsHtml}
+            </div>
+
+            <textarea
+              class="memo-textarea"
+              placeholder="補足や理由があれば自由に書いてね（任意）"
+              data-action="memo-input"
+              data-id="${escapeHtml(q.id)}"
+            >${escapeHtml(currentMemo)}</textarea>
+
+            <div class="save-row">
+              <span class="save-hint">${selectedChoice ? "選択中：保存で反映" : "まずは選択肢を選んでね"}</span>
+              <button
+                type="button"
+                class="btn-save ${m.me}"
+                data-action="save-answer"
+                data-id="${escapeHtml(q.id)}"
+                ${selectedChoice ? "" : "disabled"}
+              >
+                ${m.meAnswered ? "修正を保存" : "回答を保存"}
+              </button>
+            </div>
+          </div>
+
+          <div class="partner-block">
+            ${partnerHtml}
+          </div>
+
+          <details class="shared-memo-box" ${hasSharedMemo ? "open" : ""}>
+            <summary>
+              <span>📝 ふたりのすり合わせメモ ${hasSharedMemo ? "（記入あり）" : ""}</span>
+              <span style="font-size:11px;">開く / 閉じる</span>
+            </summary>
+            <div class="shared-memo-inner">
+              <textarea
+                class="memo-textarea"
+                placeholder="話し合った結論や、お互いが歩み寄れるルールをメモしておこう"
+                data-shared-id="${escapeHtml(q.id)}"
+              >${escapeHtml(m.sharedMemo)}</textarea>
+              <div style="text-align:right;">
+                <button
+                  type="button"
+                  class="btn-save-shared"
+                  data-action="save-shared"
+                  data-id="${escapeHtml(q.id)}"
+                >
+                  すり合わせメモを保存
+                </button>
+              </div>
+            </div>
+          </details>
+        </article>
+      `;
+    }
+
+    // ===== カード内イベント（イベント委譲） =====
+    els.questionsList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const q = state.questions.find(item => item.id === id);
+      if (!q) return;
+
+      if (action === "select-option") {
+        const me = state.currentUser;
+        const draftKey = `${id}_${me}`;
+        const card = btn.closest(".q-card");
+        const memoEl = card.querySelector(`textarea[data-action="memo-input"]`);
+        state.drafts[draftKey] = {
+          choice: btn.dataset.option,
+          memo: memoEl ? memoEl.value : (q[`${me}_memo`] || "")
+        };
+        // このカードだけ再描画してスクロール位置を維持
+        card.outerHTML = buildQuestionCardHtml(q);
+      }
+
+      if (action === "save-answer") {
+        const me = state.currentUser;
+        const draftKey = `${id}_${me}`;
+        const card = btn.closest(".q-card");
+        const memoEl = card.querySelector(`textarea[data-action="memo-input"]`);
+        const choice = state.drafts[draftKey] ? state.drafts[draftKey].choice : q[`${me}_choice`];
+        const memo = memoEl ? memoEl.value.trim() : "";
+
+        if (!choice) {
+          showToast("選択肢を1つ選んでね");
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "保存中...";
+
+        try {
+          const res = await apiRequest({
+            action: "saveAnswer",
+            id,
+            user: me,
+            choice,
+            memo
+          });
+          // ローカルstateを更新
+          const idx = state.questions.findIndex(item => item.id === id);
+          if (idx !== -1 && res.question) {
+            state.questions[idx] = res.question;
+          }
+          delete state.drafts[draftKey];
+          renderSummary();
+          card.outerHTML = buildQuestionCardHtml(state.questions[idx]);
+          showToast("回答を保存しました ♡");
+        } catch (err) {
+          showToast("保存に失敗しました。もう一度お試しください");
+          btn.disabled = false;
+          btn.textContent = "回答を保存";
+        }
+      }
+
+      if (action === "save-shared") {
+        const card = btn.closest(".q-card");
+        const sharedEl = card.querySelector(`textarea[data-shared-id="${id}"]`);
+        const sharedMemo = sharedEl ? sharedEl.value.trim() : "";
+
+        btn.disabled = true;
+        btn.textContent = "保存中...";
+
+        try {
+          const res = await apiRequest({
+            action: "saveSharedMemo",
+            id,
+            shared_memo: sharedMemo
+          });
+          const idx = state.questions.findIndex(item => item.id === id);
+          if (idx !== -1 && res.question) {
+            state.questions[idx] = res.question;
+          }
+          renderSummary();
+          showToast("すり合わせメモを保存しました 📝");
+        } catch (err) {
+          showToast("メモの保存に失敗しました");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "すり合わせメモを保存";
+        }
+      }
+    });
+
+    els.questionsList.addEventListener("input", (e) => {
+      const textarea = e.target.closest(`textarea[data-action="memo-input"]`);
+      if (!textarea) return;
+      const id = textarea.dataset.id;
+      const me = state.currentUser;
+      const q = state.questions.find(item => item.id === id);
+      if (!q) return;
+      const draftKey = `${id}_${me}`;
+      const existingChoice = state.drafts[draftKey] ? state.drafts[draftKey].choice : q[`${me}_choice`];
+      state.drafts[draftKey] = {
+        choice: existingChoice,
+        memo: textarea.value
+      };
+    });
+
+    // ===== 質問追加モーダル =====
+    function resetAddModal() {
+      els.newQuestionText.value = "";
+      els.newOptionsContainer.innerHTML = "";
+      addOptionField("はい・そう思う");
+      addOptionField("どちらかといえばそう思う");
+      addOptionField("あまりそう思わない");
+    }
+
+    function addOptionField(placeholderVal = "") {
+      const count = els.newOptionsContainer.children.length;
+      if (count >= 6) {
+        showToast("選択肢は最大6個までです");
+        return;
+      }
+      const row = document.createElement("div");
+      row.className = "option-input-row";
+      row.innerHTML = `
+        <input type="text" class="text-input new-opt-input" placeholder="選択肢 ${count + 1}" value="${escapeHtml(placeholderVal)}" required />
+        <button type="button" class="btn-small-ghost remove-opt-btn" title="削除">✕</button>
+      `;
+      row.querySelector(".remove-opt-btn").addEventListener("click", () => {
+        if (els.newOptionsContainer.children.length <= 2) {
+          showToast("選択肢は2個以上必要です");
+          return;
+        }
+        row.remove();
+      });
+      els.newOptionsContainer.appendChild(row);
+    }
+
+    els.openAddModalBtn.addEventListener("click", () => {
+      resetAddModal();
+      els.addModal.classList.remove("hidden");
+    });
+
+    els.closeAddModalBtn.addEventListener("click", () => {
+      els.addModal.classList.add("hidden");
+    });
+
+    els.addModal.addEventListener("click", (e) => {
+      if (e.target === els.addModal) els.addModal.classList.add("hidden");
+    });
+
+    els.addOptionFieldBtn.addEventListener("click", () => addOptionField(""));
+
+    els.addQuestionForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const category = els.newCategory.value;
+      const question = els.newQuestionText.value.trim();
+      const options = Array.from(els.newOptionsContainer.querySelectorAll(".new-opt-input"))
+        .map(el => el.value.trim())
+        .filter(Boolean);
+
+      if (!question || options.length < 2) {
+        showToast("質問文と選択肢（2つ以上）を入力してね");
+        return;
+      }
+
+      els.submitNewQuestionBtn.disabled = true;
+      els.submitNewQuestionBtn.innerHTML = `<span class="spinner"></span><span>追加中...</span>`;
+
+      try {
+        const res = await apiRequest({
+          action: "addQuestion",
+          category,
+          question,
+          options,
+          created_by: state.currentUser
+        });
+        if (res.question) {
+          state.questions.push(res.question);
+        }
+        els.addModal.classList.add("hidden");
+        populateCategoryFilters();
+        renderAll();
+        showToast("新しい質問を追加しました ✨");
+      } catch (err) {
+        showToast("質問の追加に失敗しました");
+      } finally {
+        els.submitNewQuestionBtn.disabled = false;
+        els.submitNewQuestionBtn.innerHTML = `<span>この質問を追加する</span>`;
+      }
+    });
+
+    // ===== 初期起動（記憶された合言葉があれば自動ログイン） =====
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedPass = localStorage.getItem("couple_passcode");
+      if (savedPass) {
+        els.passcodeInput.value = savedPass;
+        attemptLogin(savedPass, true);
+      }
+    });
+  </script>
+</body>
+</html>
